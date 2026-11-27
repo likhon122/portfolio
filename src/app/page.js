@@ -1,38 +1,38 @@
-import Head from "next/head";
 import Photo from "@/components/Photo";
 import SocialLinks from "@/components/SocialLinks";
 import Stats from "@/components/Stats";
 import { Button } from "@/components/ui/button";
 import { FiDownload } from "react-icons/fi";
+import SinglePageContent from "@/components/SinglePageContent";
 
 // Function to generate metadata
 export async function generateMetadata() {
   const data = await fetchData();
 
   return {
-    title: `Home | ${data.name} | ${data.jobTitle}`,
+    title: `${data.name} | ${data.jobTitle} | Portfolio`,
     description: data.description,
     keywords: data.keywords.join(", "),
     openGraph: {
-      title: `Home | ${data.name} | ${data.jobTitle}`,
+      title: `${data.name} | ${data.jobTitle}`,
       description: data.description,
       url: "https://likhonislam.me",
       type: "website",
       images: [
         {
-          url: "https://likhonislam.me/path-to-your-image.jpg", // Update with your image URL
+          url: "https://likhonislam.me/path-to-your-image.jpg",
           width: 800,
           height: 600,
-          alt: `${data.name} Profile Image`
-        }
-      ]
+          alt: `${data.name} Profile Image`,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `Home | ${data.name} | ${data.jobTitle}`,
+      title: `${data.name} | ${data.jobTitle}`,
       description: data.description,
-      image: "https://likhonislam.me/path-to-your-image.jpg" // Update with your image URL
-    }
+      image: "https://likhonislam.me/path-to-your-image.jpg",
+    },
   };
 }
 
@@ -42,10 +42,8 @@ export default async function Home() {
 
   return (
     <>
-      <Head>
-        <link rel="canonical" href="https://likhonislam.me" />
-      </Head>
-      <section className="h-full">
+      {/* ───────── HERO SECTION ───────── */}
+      <section id="home" className="h-full">
         <div className="container mx-auto h-full">
           <div className="flex items-center justify-between flex-col xl:flex-row xl:pt-8 xl:pb-24">
             {/* Hero Text */}
@@ -98,6 +96,9 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* ───────── ALL OTHER SECTIONS ───────── */}
+      <SinglePageContent />
     </>
   );
 }
@@ -113,7 +114,7 @@ async function fetchData() {
       "Web Development",
       "Mobile App Development",
       "UI/UX Design",
-      "API Integration"
+      "API Integration",
     ],
     keywords: [
       "Software Developer",
@@ -121,12 +122,12 @@ async function fetchData() {
       "Mobile Apps",
       "UI/UX Design",
       "React",
-      "Next.js"
+      "Next.js",
     ],
     cvLink: "/resumeCV.pdf",
     socialLinks: [
       { name: "LinkedIn", url: "https://linkedin.com/in/yourprofile" },
-      { name: "GitHub", url: "https://github.com/yourprofile" }
-    ]
+      { name: "GitHub", url: "https://github.com/yourprofile" },
+    ],
   };
 }

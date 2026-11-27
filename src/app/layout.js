@@ -4,13 +4,11 @@ import "./globals.css";
 
 // Components import
 import Header from "@/components/Header";
-import PageTransition from "@/components/PageTransition";
-import StairEffect from "@/components/StairEffect";
 
 const jetBrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weights: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-  variable: "--font-jet-Brains-mono"
+  variable: "--font-jet-Brains-mono",
 });
 
 // Dynamic metadata generation
@@ -32,12 +30,12 @@ export async function generateMetadata() {
         "Portfolio of Likhon Islam, a Full Stack Developer specializing in modern web technologies like React, Node.js, Next.js, and the MERN stack.",
       images: [
         {
-          url: "/public/images/portfolio-thumbnail.png", // Add the appropriate image path
+          url: "/public/images/portfolio-thumbnail.png",
           width: 1200,
           height: 630,
-          alt: "Portfolio Thumbnail"
-        }
-      ]
+          alt: "Portfolio Thumbnail",
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
@@ -46,16 +44,16 @@ export async function generateMetadata() {
         "Get in touch with Likhon Islam, an expert Full Stack Developer. Check out his portfolio for more details.",
       images: [
         {
-          url: "/public/images/portfolio-thumbnail.png" // Ensure an image exists for better Twitter sharing previews
-        }
-      ]
-    }
+          url: "/public/images/portfolio-thumbnail.png",
+        },
+      ],
+    },
   };
 }
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className="scroll-smooth">
       <head>
         <meta
           name="google-site-verification"
@@ -64,8 +62,8 @@ export default function RootLayout({ children }) {
       </head>
       <body className={jetBrainsMono.variable}>
         <Header />
-        <StairEffect />
-        <PageTransition>{children}</PageTransition>
+        {/* Spacer for fixed header */}
+        <div className="pt-[88px] xl:pt-[104px]">{children}</div>
       </body>
     </html>
   );

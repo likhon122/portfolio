@@ -1,4 +1,3 @@
-import Head from "next/head";
 import ServicesButton from "@/components/ServicesButton";
 import Link from "next/link";
 
@@ -89,41 +88,6 @@ const Services = async () => {
 
   return (
     <>
-      <Head>
-        <title>Services | Likhon Islam | Software Developer</title>
-        <meta
-          name="description"
-          content="Explore a range of services offered by Likhon Islam, including Frontend Development, Backend Development, API Development, and more. Get in touch to elevate your digital presence."
-        />
-        <meta
-          name="keywords"
-          content={services.map((service) => service.title).join(", ")}
-        />
-        <link rel="canonical" href="https://likhonislam.me/services" />
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Service",
-            serviceType: "Web Development Services",
-            provider: {
-              "@type": "Person",
-              name: "Likhon Islam",
-              url: "https://likhonislam.me",
-              sameAs: [
-                "https://linkedin.com/in/yourprofile",
-                "https://github.com/yourprofile"
-              ]
-            },
-            areaServed: "Global",
-            offers: services.map((service) => ({
-              "@type": "Offer",
-              name: service.title,
-              description: service.description,
-              url: `https://likhonislam.me${service.href}`
-            }))
-          })}
-        </script>
-      </Head>
       <section className="min-h-[80vh] flex flex-col justify-center py-12 xl:py-0">
         <div className="container mx-auto">
           <h2 className="text-4xl font-bold text-center mb-10 text-white">
